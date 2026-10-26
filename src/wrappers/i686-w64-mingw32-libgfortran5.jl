@@ -3,58 +3,112 @@ export libbvp_m_proxy, libbvpsol, libbvpsol_i32, libcolnew, libcolnew_i32, libdd
 
 using CompilerSupportLibraries_jll
 JLLWrappers.@generate_wrapper_header("ODEInterface")
-JLLWrappers.@declare_library_product(libbvp_m_proxy, "bvp_m_proxy.dll")
-JLLWrappers.@declare_library_product(libbvpsol, "bvpsol.dll")
-JLLWrappers.@declare_library_product(libbvpsol_i32, "bvpsol_i32.dll")
-JLLWrappers.@declare_library_product(libcolnew, "colnew.dll")
-JLLWrappers.@declare_library_product(libcolnew_i32, "colnew_i32.dll")
+JLLWrappers.@declare_library_product(libdopri5, "dopri5.dll")
+JLLWrappers.@declare_library_product(libdopri5_i32, "dopri5_i32.dll")
+JLLWrappers.@declare_library_product(libdop853, "dop853.dll")
+JLLWrappers.@declare_library_product(libdop853_i32, "dop853_i32.dll")
+JLLWrappers.@declare_library_product(libodex, "odex.dll")
+JLLWrappers.@declare_library_product(libodex_i32, "odex_i32.dll")
+JLLWrappers.@declare_library_product(libradau5, "radau5.dll")
+JLLWrappers.@declare_library_product(libradau5_i32, "radau5_i32.dll")
+JLLWrappers.@declare_library_product(libradau, "radau.dll")
+JLLWrappers.@declare_library_product(libradau_i32, "radau_i32.dll")
+JLLWrappers.@declare_library_product(libseulex, "seulex.dll")
+JLLWrappers.@declare_library_product(libseulex_i32, "seulex_i32.dll")
+JLLWrappers.@declare_library_product(librodas, "rodas.dll")
+JLLWrappers.@declare_library_product(librodas_i32, "rodas_i32.dll")
 JLLWrappers.@declare_library_product(libddeabm, "ddeabm.dll")
 JLLWrappers.@declare_library_product(libddeabm_i32, "ddeabm_i32.dll")
 JLLWrappers.@declare_library_product(libddebdf, "ddebdf.dll")
 JLLWrappers.@declare_library_product(libddebdf_i32, "ddebdf_i32.dll")
-JLLWrappers.@declare_library_product(libdop853, "dop853.dll")
-JLLWrappers.@declare_library_product(libdop853_i32, "dop853_i32.dll")
-JLLWrappers.@declare_library_product(libdopri5, "dopri5.dll")
-JLLWrappers.@declare_library_product(libdopri5_i32, "dopri5_i32.dll")
-JLLWrappers.@declare_library_product(libodex, "odex.dll")
-JLLWrappers.@declare_library_product(libodex_i32, "odex_i32.dll")
-JLLWrappers.@declare_library_product(libradau, "radau.dll")
-JLLWrappers.@declare_library_product(libradau5, "radau5.dll")
-JLLWrappers.@declare_library_product(libradau5_i32, "radau5_i32.dll")
-JLLWrappers.@declare_library_product(libradau_i32, "radau_i32.dll")
-JLLWrappers.@declare_library_product(librodas, "rodas.dll")
-JLLWrappers.@declare_library_product(librodas_i32, "rodas_i32.dll")
-JLLWrappers.@declare_library_product(libseulex, "seulex.dll")
-JLLWrappers.@declare_library_product(libseulex_i32, "seulex_i32.dll")
+JLLWrappers.@declare_library_product(libbvpsol, "bvpsol.dll")
+JLLWrappers.@declare_library_product(libbvpsol_i32, "bvpsol_i32.dll")
+JLLWrappers.@declare_library_product(libcolnew, "colnew.dll")
+JLLWrappers.@declare_library_product(libcolnew_i32, "colnew_i32.dll")
+JLLWrappers.@declare_library_product(libbvp_m_proxy, "bvp_m_proxy.dll")
 function __init__()
     JLLWrappers.@generate_init_header(CompilerSupportLibraries_jll)
     JLLWrappers.@init_library_product(
-        libbvp_m_proxy,
-        "bin\\bvp_m_proxy.dll",
+        libdopri5,
+        "bin\\dopri5.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libbvpsol,
-        "bin\\bvpsol.dll",
+        libdopri5_i32,
+        "bin\\dopri5_i32.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libbvpsol_i32,
-        "bin\\bvpsol_i32.dll",
+        libdop853,
+        "bin\\dop853.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libcolnew,
-        "bin\\colnew.dll",
+        libdop853_i32,
+        "bin\\dop853_i32.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libcolnew_i32,
-        "bin\\colnew_i32.dll",
+        libodex,
+        "bin\\odex.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libodex_i32,
+        "bin\\odex_i32.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libradau5,
+        "bin\\radau5.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libradau5_i32,
+        "bin\\radau5_i32.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libradau,
+        "bin\\radau.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libradau_i32,
+        "bin\\radau_i32.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libseulex,
+        "bin\\seulex.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        libseulex_i32,
+        "bin\\seulex_i32.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        librodas,
+        "bin\\rodas.dll",
+        RTLD_LAZY | RTLD_DEEPBIND,
+    )
+
+    JLLWrappers.@init_library_product(
+        librodas_i32,
+        "bin\\rodas_i32.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
@@ -83,86 +137,32 @@ function __init__()
     )
 
     JLLWrappers.@init_library_product(
-        libdop853,
-        "bin\\dop853.dll",
+        libbvpsol,
+        "bin\\bvpsol.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libdop853_i32,
-        "bin\\dop853_i32.dll",
+        libbvpsol_i32,
+        "bin\\bvpsol_i32.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libdopri5,
-        "bin\\dopri5.dll",
+        libcolnew,
+        "bin\\colnew.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libdopri5_i32,
-        "bin\\dopri5_i32.dll",
+        libcolnew_i32,
+        "bin\\colnew_i32.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
     JLLWrappers.@init_library_product(
-        libodex,
-        "bin\\odex.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libodex_i32,
-        "bin\\odex_i32.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libradau,
-        "bin\\radau.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libradau5,
-        "bin\\radau5.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libradau5_i32,
-        "bin\\radau5_i32.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libradau_i32,
-        "bin\\radau_i32.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        librodas,
-        "bin\\rodas.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        librodas_i32,
-        "bin\\rodas_i32.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libseulex,
-        "bin\\seulex.dll",
-        RTLD_LAZY | RTLD_DEEPBIND,
-    )
-
-    JLLWrappers.@init_library_product(
-        libseulex_i32,
-        "bin\\seulex_i32.dll",
+        libbvp_m_proxy,
+        "bin\\bvp_m_proxy.dll",
         RTLD_LAZY | RTLD_DEEPBIND,
     )
 
